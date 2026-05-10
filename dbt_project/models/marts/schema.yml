@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: fct_daily_revenue
+    description: "Daily revenue fact table"
+    columns:
+      - name: order_date
+        description: "Date of orders"
+        data_tests:
+          - not_null
+      - name: total_revenue
+        description: "Total revenue for the day"
+        data_tests:
+          - not_null
+
+  - name: dim_customers
+    description: "Customer dimension with RFM segmentation"
+    columns:
+      - name: user_id
+        description: "Unique customer identifier"
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_segment
+        description: "RFM based customer segment"
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Champions', 'Loyal Customers',
+                       'Potential Loyalists', 'At Risk', 'Lost']
+
+  - name: fct_product_performance
+    description: "Product performance fact table"
+    columns:
+      - name: product_id
+        description: "Unique product identifier"
+        data_tests:
+          - not_null
+          - unique
+      - name: category
+        description: "Product category"
+        data_tests:
+          - not_null

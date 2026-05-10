@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    database: ECOM_LAKEHOUSE
+    schema: RAW
+    tables:
+      - name: raw_revenue
+        description: "Daily revenue data from Gold layer"
+      - name: raw_customers
+        description: "Customer RFM segmentation from Gold layer"
+      - name: raw_products
+        description: "Product performance from Gold layer"
