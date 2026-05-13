@@ -1,6 +1,3 @@
-# type: ignore
-# Runs on AWS Glue runtime — imports not available locally
-
 import sys
 from awsglue.utils import getResolvedOptions
 from pyspark.context import SparkContext
@@ -25,7 +22,7 @@ products_df = spark.read.parquet(f"s3://{bucket}/silver/products/")
 users_df = spark.read.parquet(f"s3://{bucket}/silver/users/")
 orders_df = spark.read.parquet(f"s3://{bucket}/silver/orders/")
 
-# ── Gold 1: Daily Revenue ──────────────────────────────────
+
 print("Building daily revenue...")
 
 daily_revenue = orders_df \
@@ -43,7 +40,7 @@ daily_revenue = orders_df \
 daily_revenue.write.mode("overwrite").parquet(
     f"s3://{bucket}/gold/revenue/"
 )
-print(f"✅ Daily revenue: {daily_revenue.count()} records")
+print(f" Daily revenue: {daily_revenue.count()} records")
 
 # ── Gold 2: Customer RFM Segmentation ─────────────────────
 print("Building customer RFM segmentation...")
@@ -117,9 +114,9 @@ customer_rfm = rfm_df.join(
 customer_rfm.write.mode("overwrite").parquet(
     f"s3://{bucket}/gold/customers/"
 )
-print(f"✅ Customer RFM: {customer_rfm.count()} records")
+print(f" Customer RFM: {customer_rfm.count()} records")
 
-# ── Gold 3: Product Performance ────────────────────────────
+
 print("Building product performance...")
 
 # Explode products array from orders
@@ -147,7 +144,7 @@ product_performance = orders_exploded \
 product_performance.write.mode("overwrite").parquet(
     f"s3://{bucket}/gold/products/"
 )
-print(f"✅ Product performance: {product_performance.count()} records")
+print(f" Product performance: {product_performance.count()} records")
 
-print("🎉 Gold pipeline complete!")
+print(" Gold pipeline complete!")
 job.commit()

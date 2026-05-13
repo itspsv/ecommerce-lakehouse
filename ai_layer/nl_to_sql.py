@@ -7,7 +7,7 @@ from langchain_core.prompts import PromptTemplate
 
 load_dotenv()
 
-# ── Snowflake Connection ───────────────────────────────────
+
 def get_snowflake_engine():
     from urllib.parse import quote_plus
     
@@ -25,7 +25,7 @@ def get_snowflake_engine():
     )
     return create_engine(connection_string)
 
-# ── Table Schema Context ───────────────────────────────────
+
 SCHEMA_CONTEXT = """
 You are an expert SQL analyst. Generate only a single valid 
 Snowflake SQL query based on the user question.
@@ -79,7 +79,7 @@ User question: {question}
 SQL query:
 """
 
-# ── Generate SQL ───────────────────────────────────────────
+
 def generate_sql(question: str) -> str:
     llm = OllamaLLM(model="qwen2.5-coder:7b", temperature=0)
     prompt = PromptTemplate(
@@ -96,7 +96,7 @@ def generate_sql(question: str) -> str:
     sql = sql.strip()
     return sql
 
-# ── Execute SQL ────────────────────────────────────────────
+
 def execute_sql(sql: str):
     engine = get_snowflake_engine()
     with engine.connect() as conn:
@@ -105,7 +105,7 @@ def execute_sql(sql: str):
         rows = result.fetchall()
     return columns, rows
 
-# ── Format Results ─────────────────────────────────────────
+
 def format_results(columns, rows):
     if not rows:
         return "No results found."
@@ -130,10 +130,10 @@ def format_results(columns, rows):
 
     return "\n".join([header, separator] + rows_formatted)
 
-# ── Main Loop ──────────────────────────────────────────────
+
 def main():
     print("=" * 60)
-    print("🤖 E-commerce Data Assistant")
+    print(" E-commerce Data Assistant")
     print("Ask questions about your data in plain English!")
     print("Type 'exit' to quit")
     print("=" * 60)
@@ -149,17 +149,17 @@ def main():
         if not question:
             continue
 
-        print("\n🔄 Generating SQL...")
+        print("\n Generating SQL...")
         sql = generate_sql(question)
-        print(f"\n📝 Generated SQL:\n{sql}")
+        print(f"\n Generated SQL:\n{sql}")
 
         print("\n⚡ Executing query...")
         try:
             columns, rows = execute_sql(sql)
-            print(f"\n📊 Results ({len(rows)} rows):")
+            print(f"\n Results ({len(rows)} rows):")
             print(format_results(columns, rows))
         except Exception as e:
-            print(f"\n❌ Error executing query: {e}")
+            print(f"\n Error executing query: {e}")
             print("Try rephrasing your question.")
 
 if __name__ == "__main__":

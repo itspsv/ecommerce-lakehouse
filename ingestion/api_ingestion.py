@@ -155,7 +155,7 @@ def main():
     orders = generate_orders(users, products, num_orders=500)
     upload_to_s3(s3_client, orders, S3_ORDERS_PATH, f"orders_{timestamp}.json")
 
-    logger.info("✅ Ingestion complete!")
+    logger.info(" Ingestion complete!")
 
 if __name__ == "__main__":
     main()

@@ -54,7 +54,7 @@ def fetch_revenue_data():
 
 # ── Train Anomaly Detection Model ──────────────────────────
 def detect_anomalies(df):
-    print("\n🔄 Training anomaly detection model...")
+    print("\n Training anomaly detection model...")
 
     # Features for anomaly detection
     features = [
@@ -83,7 +83,7 @@ def detect_anomalies(df):
     # -1 = anomaly, 1 = normal
     df['is_anomaly'] = df['anomaly'] == -1
 
-    print(f"✅ Model trained on {len(df)} data points")
+    print(f"Model trained on {len(df)} data points")
     return df
 
 # ── Print Alerts ───────────────────────────────────────────
@@ -91,14 +91,14 @@ def print_alerts(df):
     anomalies = df[df['is_anomaly'] == True].copy()
 
     print("\n" + "="*60)
-    print("🚨 ANOMALY DETECTION REPORT")
+    print(" ANOMALY DETECTION REPORT")
     print("="*60)
 
     if anomalies.empty:
-        print("✅ No anomalies detected — pipeline looks healthy!")
+        print(" No anomalies detected — pipeline looks healthy!")
         return
 
-    print(f"\n⚠️  Found {len(anomalies)} anomalous days:\n")
+    print(f"\n Found {len(anomalies)} anomalous days:\n")
 
     for _, row in anomalies.iterrows():
         print(f"📅 Date: {row['order_date']}")
@@ -109,9 +109,9 @@ def print_alerts(df):
         print(f"   (Lower score = more anomalous)")
         print()
 
-# ── Plot Results ───────────────────────────────────────────
+
 def plot_anomalies(df):
-    print("📊 Generating anomaly chart...")
+    print(" Generating anomaly chart...")
 
     fig, axes = plt.subplots(2, 1, figsize=(12, 8))
 
@@ -157,13 +157,13 @@ def plot_anomalies(df):
     # Save chart
     output_path = '/Users/pranav/Desktop/ecom-lakehouse/ai_layer/anomaly_report.png'
     plt.savefig(output_path, dpi=150, bbox_inches='tight')
-    print(f"✅ Chart saved to: {output_path}")
+    print(f"Chart saved to: {output_path}")
     plt.close()
 
-# ── Summary Stats ──────────────────────────────────────────
+
 def print_summary(df):
     print("\n" + "="*60)
-    print("📈 PIPELINE HEALTH SUMMARY")
+    print("PIPELINE HEALTH SUMMARY")
     print("="*60)
     print(f"Total days analyzed:    {len(df)}")
     print(f"Anomalous days:         {df['is_anomaly'].sum()}")
@@ -175,10 +175,10 @@ def print_summary(df):
     print(f"  Min daily revenue:     ${df['total_revenue'].min():,.2f}")
     print(f"  Std deviation:         ${df['total_revenue'].std():,.2f}")
 
-# ── Main ───────────────────────────────────────────────────
+
 def main():
     print("="*60)
-    print("🔍 E-commerce Pipeline Anomaly Detector")
+    print(" E-commerce Pipeline Anomaly Detector")
     print("="*60)
 
     df = fetch_revenue_data()
@@ -187,7 +187,7 @@ def main():
     print_summary(df)
     plot_anomalies(df)
 
-    print("\n🎉 Anomaly detection complete!")
+    print("\n Anomaly detection complete!")
 
 if __name__ == "__main__":
     main()

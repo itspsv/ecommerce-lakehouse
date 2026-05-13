@@ -74,7 +74,7 @@ def load_parquet_to_snowflake(s3_prefix, table_name):
         overwrite=True
     )
 
-    logger.info(f"✅ Loaded {nrows} rows into {table_name}")
+    logger.info(f" Loaded {nrows} rows into {table_name}")
 
 def main():
     logger.info("Starting Snowflake load...")

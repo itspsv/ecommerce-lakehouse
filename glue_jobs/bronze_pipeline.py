@@ -6,7 +6,7 @@ from awsglue.job import Job
 from pyspark.sql import functions as F
 from datetime import datetime
 
-# Initialize Glue context
+
 args = getResolvedOptions(sys.argv, ['JOB_NAME', 'S3_BUCKET'])
 sc = SparkContext()
 glueContext = GlueContext(sc)
@@ -19,7 +19,7 @@ timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
 print(f"Starting Bronze pipeline for bucket: {bucket}")
 
-# ── Bronze Products ────────────────────────────────────────
+
 print("Processing products...")
 products_df = spark.read.option("multiline", "true").json(
     f"s3://{bucket}/raw/products/"
@@ -36,9 +36,9 @@ products_bronze = products_df.withColumn(
 products_bronze.write.mode("overwrite").parquet(
     f"s3://{bucket}/bronze/products/"
 )
-print(f"✅ Bronze products written: {products_bronze.count()} records")
+print(f" Bronze products written: {products_bronze.count()} records")
 
-# ── Bronze Users ───────────────────────────────────────────
+
 print("Processing users...")
 users_df = spark.read.option("multiline", "true").json(
     f"s3://{bucket}/raw/users/"
@@ -55,9 +55,9 @@ users_bronze = users_df.withColumn(
 users_bronze.write.mode("overwrite").parquet(
     f"s3://{bucket}/bronze/users/"
 )
-print(f"✅ Bronze users written: {users_bronze.count()} records")
+print(f" Bronze users written: {users_bronze.count()} records")
 
-# ── Bronze Orders ──────────────────────────────────────────
+
 print("Processing orders...")
 orders_df = spark.read.option("multiline", "true").json(
     f"s3://{bucket}/raw/orders/"
@@ -74,7 +74,7 @@ orders_bronze = orders_df.withColumn(
 orders_bronze.write.mode("overwrite").parquet(
     f"s3://{bucket}/bronze/orders/"
 )
-print(f"✅ Bronze orders written: {orders_bronze.count()} records")
+print(f"Bronze orders written: {orders_bronze.count()} records")
 
-print("🎉 Bronze pipeline complete!")
+print("Bronze pipeline complete!")
 job.commit()

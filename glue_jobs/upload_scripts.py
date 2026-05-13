@@ -22,6 +22,6 @@ scripts = [
 for script in scripts:
     script_name = os.path.basename(script)
     s3.upload_file(script, bucket, f"scripts/{script_name}")
-    print(f"✅ Uploaded: s3://{bucket}/scripts/{script_name}")
+    print(f" Uploaded: s3://{bucket}/scripts/{script_name}")
 
-print("\n🎉 All scripts uploaded!")
+print("\n All scripts uploaded!")

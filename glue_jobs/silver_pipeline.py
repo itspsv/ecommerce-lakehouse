@@ -1,6 +1,3 @@
-# type: ignore
-# Runs on AWS Glue runtime — imports not available locally
-
 import sys
 from awsglue.utils import getResolvedOptions
 from pyspark.context import SparkContext
@@ -20,7 +17,7 @@ bucket = args['S3_BUCKET']
 
 print("Starting Silver pipeline...")
 
-# ── Silver Products ────────────────────────────────────────
+
 print("Processing silver products...")
 products_df = spark.read.parquet(f"s3://{bucket}/bronze/products/")
 
@@ -46,9 +43,9 @@ silver_products = products_df \
 silver_products.write.mode("overwrite").parquet(
     f"s3://{bucket}/silver/products/"
 )
-print(f"✅ Silver products: {silver_products.count()} records")
+print(f" Silver products: {silver_products.count()} records")
 
-# ── Silver Users ───────────────────────────────────────────
+
 print("Processing silver users...")
 users_df = spark.read.parquet(f"s3://{bucket}/bronze/users/")
 
@@ -84,9 +81,9 @@ silver_users = users_df \
 silver_users.write.mode("overwrite").parquet(
     f"s3://{bucket}/silver/users/"
 )
-print(f"✅ Silver users: {silver_users.count()} records")
+print(f" Silver users: {silver_users.count()} records")
 
-# ── Silver Orders ──────────────────────────────────────────
+
 print("Processing silver orders...")
 orders_df = spark.read.parquet(f"s3://{bucket}/bronze/orders/")
 
@@ -124,7 +121,7 @@ silver_orders = orders_df \
 silver_orders.write.mode("overwrite").parquet(
     f"s3://{bucket}/silver/orders/"
 )
-print(f"✅ Silver orders: {silver_orders.count()} records")
+print(f" Silver orders: {silver_orders.count()} records")
 
-print("🎉 Silver pipeline complete!")
+print(" Silver pipeline complete!")
 job.commit()

@@ -29,6 +29,6 @@ folders = [
 
 for folder in folders:
     s3.put_object(Bucket=bucket, Key=folder)
-    print(f"✅ Created: s3://{bucket}/{folder}")
+    print(f"Created: s3://{bucket}/{folder}")
 
-print("\n🎉 S3 structure ready!")
+print("\n S3 structure ready!")
